@@ -18,19 +18,15 @@
  * record nobody answers for expires, and the browse reports its removal.
  *
  * This file uses mDNS core structures, so it is built with mDNS's prefix
- * and compiled against the pinned mDNSResponder-108.6 source.
+ * and compiled against the mDNSResponder (Netatalk fork) submodule.
  */
 #include "mDNSEmbeddedAPI.h"
-#include "DNSCommon.h" /* mDNS_Lock, mDNS_Unlock */
+#include "DNSCommon.h" /* mDNS_Lock, mDNS_Unlock, TicksTTL, RRExpireTime,
+                          MaxUnansweredQueries */
 
 #include "browse.h"
 
 extern mDNS mDNSStorage;
-
-/* As in mDNS.c. */
-#define kMaxUnansweredQueries 4
-#define TicksTTL(RR) ((mDNSs32)(RR)->resrec.rroriginalttl * mDNSPlatformOneSecond)
-#define RRExpireTime(RR) ((RR)->TimeRcvd + TicksTTL(RR))
 
 static domainname browse_name; /* _afpovertcp._tcp.local. */
 
@@ -68,7 +64,7 @@ uint32_t BrowsePlatformVerify(uint32_t window)
         rr->TimeRcvd = m->timenow + (mDNSs32)window - TicksTTL(rr);
         rr->UnansweredQueries = 0;
         /* SetNextCacheCheckTime, without its random spread. */
-        rr->NextRequiredQuery = RRExpireTime(rr) - TicksTTL(rr) / 20 * kMaxUnansweredQueries;
+        rr->NextRequiredQuery = RRExpireTime(rr) - TicksTTL(rr) / 20 * MaxUnansweredQueries;
         if (m->NextCacheCheck - rr->NextRequiredQuery > 0)
             m->NextCacheCheck = rr->NextRequiredQuery;
         ++count;

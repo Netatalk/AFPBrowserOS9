@@ -3,9 +3,12 @@
  * Mac OS side of the browse controller.
  * SPDX-License-Identifier: BSD-3-Clause
  *
- * This fragment also contains mDNSResponder's core, its Mac OS 9 platform
- * layer, and the DNS-SD client shim. CFM runs mDNS_CFMInit when the
- * fragment is prepared and mDNS_CFMTerm when its connection closes.
+ * The browse is a DNSServiceBrowse for AFP servers. Its replies arrive at
+ * Open Transport notifier time and are only queued here for the browse
+ * controller. The BrowsePlatform* and ResolvePlatform* hooks give the
+ * controllers the interface address and netmask and the tick count. mDNS
+ * starts when CFM prepares the fragment (mDNS_CFMInit) and stops when the
+ * fragment's connection closes (mDNS_CFMTerm).
  */
 #include "afp_bridge.h"
 
@@ -20,9 +23,9 @@
 
 AFP_BRIDGE_CHECK_LAYOUT();
 
-/* Apple Public Source License 2.0, section 2.3: this fragment contains
-   APSL code, so it carries a notice of where that source is. The RDEV's
-   'TEXT' -4070 says the same, with the pinned commit. */
+/* The built fragment (AFPBridge.pef) contains mDNSResponder code,
+   linked in from the submodule. As per Apple Public Source License 2.0,
+   section 2.3, the fragment must say where that source is. */
 __attribute__((used)) static const char source_notice[] =
     "AFP Browser contains mDNSResponder code by Apple Computer, Inc., "
     "available under the Apple Public Source License 2.0. Its source code "
