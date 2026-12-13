@@ -1,5 +1,7 @@
 # AFP Browser - Bonjour AFP Server Browser for the Mac OS 9 Chooser
 
+<img width="472" height="318" alt="image" src="https://github.com/user-attachments/assets/1fa74187-dc38-423b-ac47-ae0fe261c69b" />
+
 ## About AFP Browser
 
 AFP Browser is a Chooser extension for Mac OS 9. It finds AFP file servers
