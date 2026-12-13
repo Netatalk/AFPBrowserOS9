@@ -1,0 +1,128 @@
+AFP Browser @VERSION@
+=================
+
+AFP Browser is a Chooser extension for Mac OS 9. It finds the AFP file
+servers on your local network that announce themselves with Bonjour
+(DNS-SD), such as Netatalk servers and Macs with file sharing on, and
+connects to them over TCP/IP. AppleShare then asks you to log in and
+lets you choose the volumes to mount, as it does for any file server.
+
+AFP Browser is part of the Netatalk project: https://netatalk.io/
+
+
+Requirements
+------------
+
+- A PowerPC Macintosh with Mac OS 9.0 or later.
+- Open Transport TCP/IP with an IPv4 address, on a network that passes
+  multicast traffic between this Mac and the servers.
+- AppleShare Client 3.7.2 or later, to connect to a server.
+
+AppleTalk can be active or inactive. AFP Browser does not run on 68K Macs.
+
+
+Installing
+----------
+
+1. Close the Chooser if it is open.
+2. Drag “AFP Browser” into the Extensions folder in your System Folder.
+   You do not need to restart: AFP Browser has no startup code and runs
+   only while it is selected in the Chooser.
+3. Choose Chooser from the Apple menu and click the AFP Browser icon.
+
+If you downloaded “AFP Browser.bin”, open it with StuffIt Expander first,
+so that the file keeps its resource fork.
+
+To uninstall, close the Chooser and drag “AFP Browser” out of the
+Extensions folder.
+
+
+Using AFP Browser
+-----------------
+
+Select AFP Browser in the Chooser. Within a second or two, the servers on
+your network appear under “AFP Servers”, in alphabetical order.
+
+Select a server and click Connect, or double-click it. AppleShare shows its
+login dialog, where you connect as a guest or a registered user, and then
+the server's volumes. Choose the volumes you want; they appear on the
+desktop. AFP Browser never sees or stores your name or password.
+
+Click Refresh to update the list. Refresh also removes servers that left
+the network without announcing it.
+
+Bonjour announces servers, not volumes, so AFP Browser lists servers and
+AppleShare lists each server's volumes.
+
+
+Troubleshooting
+---------------
+
+No servers appear.
+- Check that the server announces AFP with Bonjour. On another Mac, the
+  Terminal command dns-sd -B _afpovertcp._tcp lists the servers it sees.
+  A Netatalk server announces itself unless “zeroconf = no” is set in
+  afp.conf.
+- Make sure this Mac and the server are on the same network. Routers,
+  VLANs, and some Wi-Fi access points do not pass multicast between
+  networks. Emulators with NAT networking, such as SheepShaver's, do not
+  pass it either.
+- You can still connect to a server that is not listed: click the
+  AppleShare icon in the Chooser, then Server IP Address.
+
+A server is still listed after it was shut down.
+- Click Refresh. A server that left without announcing it disappears
+  within a few seconds.
+
+The list shows a message instead of servers.
+- “TCP/IP is not available”: this Mac has no IPv4 address. Check the
+  TCP/IP control panel, then click Refresh.
+- “Requires a PowerPC Mac”: AFP Browser does not run on 68K Macs.
+- “Open Transport is not installed”: install or turn on Open Transport
+  in Extensions Manager, then restart.
+- “Not enough memory”: quit other applications and select AFP Browser
+  again.
+- “Cannot find the AFP Browser file” or “AFP Browser is damaged”: install
+  AFP Browser again from the original download, and make sure it was
+  decoded with StuffIt Expander.
+- “Could not search the network”: click Refresh. If the message stays,
+  restart the Mac.
+
+An alert appears after Connect.
+- “needs AppleShare Client 3.7.2 or later”: install a newer AppleShare
+  Client, or check that Extensions Manager has not turned it off.
+- “is no longer available”: the server stopped announcing itself. Click
+  Refresh.
+- “did not respond”: the server announces itself but does not answer.
+  Check that its file service is running and that no firewall blocks the
+  AFP port, usually 548.
+- “has no IPv4 address”: AppleShare on Mac OS 9 connects only over IPv4.
+  Give the server an IPv4 address.
+- “uses a version of AFP that this Mac does not support” or “offers no
+  login method that this Mac supports”: the server needs settings that
+  Mac OS 9 can use. For a Netatalk server, see the manual at
+  https://netatalk.io/manual/
+- “Could not connect”: note the error code and report it, as described
+  below.
+
+Cancelling at AppleShare's login dialog or volume list shows no alert.
+Connecting to a volume that is already mounted shows no alert either.
+
+To report a problem, go to @SOURCE_URL@/issues and include
+the Mac model, the Mac OS and AppleShare Client versions, the server
+software, and the exact message or error code.
+
+
+License and source code
+-----------------------
+
+AFP Browser is Copyright © 2026 Daniel Markstedt and is distributed under
+the BSD 3-Clause License. See the file “License”, which also contains the
+notices for the third-party code in AFP Browser.
+
+AFP Browser contains mDNSResponder by Apple Computer, Inc., which is
+available under the Apple Public Source License 2.0; see the file “Apple
+Public Source License”. Its source code is available under that license at
+https://github.com/Netatalk/mDNSResponder, commit @MDNS_COMMIT@.
+
+AFP Browser's own source code is at @SOURCE_URL@

@@ -1,0 +1,4 @@
+-std=c99
+-Isrc/common
+-Isrc/bridge
+-Isrc/pack

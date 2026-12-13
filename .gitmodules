@@ -1,0 +1,4 @@
+[submodule "submodules/mDNSResponder"]
+	path = submodules/mDNSResponder
+	url = https://github.com/Netatalk/mDNSResponder
+	branch = retro68-macos9-cfm

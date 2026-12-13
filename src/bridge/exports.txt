@@ -1,0 +1,7 @@
+AFPBridgeStartBrowse
+AFPBridgeSnapshot
+AFPBridgeStartResolve
+AFPBridgePollResolve
+AFPBridgeCancelResolve
+AFPBridgeStopBrowse
+AFPBridgeVerify

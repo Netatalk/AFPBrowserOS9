@@ -1,0 +1,125 @@
+Third-party notices
+===================
+
+The AFP Browser file contains code from the projects below, each under its
+own license. The PowerPC discovery bridge in the file's data fork contains
+mDNSResponder and parts of newlib. The 68K Chooser package in its resource
+fork contains parts of newlib.
+
+
+mDNSResponder
+-------------
+
+AFP Browser contains mDNSResponder-108.6 by Apple Computer, Inc., built
+with the Retro68 port files of the Netatalk fork. Its source code is
+available under the Apple Public Source License 2.0 at
+https://github.com/Netatalk/mDNSResponder, commit @MDNS_COMMIT@.
+
+These files are subject to the Apple Public Source License 2.0, whose full
+text is in the file "Apple Public Source License":
+
+  mDNSCore/mDNS.c          Copyright (c) 2002-2006 Apple Computer, Inc.
+  mDNSCore/DNSCommon.c     Copyright (c) 2002-2003 Apple Computer, Inc.
+  mDNSCore/uDNS.c          Copyright (c) 2002-2004 Apple Computer, Inc.
+  mDNSCore/DNSDigest.c     Copyright (c) 2002-2003 Apple Computer, Inc.
+  mDNSShared/dnssd_clientshim.c
+                           Copyright (c) 2003 Apple Computer, Inc.
+  mDNSMacOS9/mDNSMacOS9.c  Copyright (c) 2002-2003 Apple Computer, Inc.
+  mDNSMacOS9/mDNSLibrary.c Copyright (c) 2004 Apple Computer, Inc.
+
+Each carries this notice:
+
+  All rights reserved.
+
+  This file contains Original Code and/or Modifications of Original Code
+  as defined in and that are subject to the Apple Public Source License
+  Version 2.0 (the 'License'). You may not use this file except in
+  compliance with the License. Please obtain a copy of the License at
+  http://www.opensource.apple.com/apsl/ and read it before using this
+  file.
+
+  The Original Code and all software distributed under the License are
+  distributed on an 'AS IS' basis, WITHOUT WARRANTY OF ANY KIND, EITHER
+  EXPRESS OR IMPLIED, AND APPLE HEREBY DISCLAIMS ALL SUCH WARRANTIES,
+  INCLUDING WITHOUT LIMITATION, ANY WARRANTIES OF MERCHANTABILITY,
+  FITNESS FOR A PARTICULAR PURPOSE, QUIET ENJOYMENT OR NON-INFRINGEMENT.
+  Please see the License for the specific language governing rights and
+  limitations under the License.
+
+mDNSShared/dnssd_clientlib.c and mDNSShared/dns_sd.h are under this
+license:
+
+  Copyright (c) 2004, Apple Computer, Inc. All rights reserved.
+
+  Redistribution and use in source and binary forms, with or without
+  modification, are permitted provided that the following conditions are met:
+
+  1.  Redistributions of source code must retain the above copyright notice,
+      this list of conditions and the following disclaimer.
+  2.  Redistributions in binary form must reproduce the above copyright notice,
+      this list of conditions and the following disclaimer in the documentation
+      and/or other materials provided with the distribution.
+  3.  Neither the name of Apple Computer, Inc. ("Apple") nor the names of its
+      contributors may be used to endorse or promote products derived from this
+      software without specific prior written permission.
+
+  THIS SOFTWARE IS PROVIDED BY APPLE AND ITS CONTRIBUTORS "AS IS" AND ANY
+  EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
+  WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+  DISCLAIMED. IN NO EVENT SHALL APPLE OR ITS CONTRIBUTORS BE LIABLE FOR ANY
+  DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+  (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+  LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND
+  ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+  (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
+  SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+
+newlib
+------
+
+AFP Browser contains these C library functions from newlib, as built by
+the Retro68 toolchain (https://github.com/autc04/Retro68):
+
+  PowerPC bridge: memcmp, memcpy, memmove, memset, strlen, strncmp
+  (newlib/libc/string), under this license:
+
+  Copyright (c) 1994-2009  Red Hat, Inc. All rights reserved.
+
+  This copyrighted material is made available to anyone wishing to use,
+  modify, copy, or redistribute it subject to the terms and conditions
+  of the 3-clause BSD License.   This program is distributed in the hope that
+  it will be useful, but WITHOUT ANY WARRANTY expressed or implied,
+  including the implied warranties of MERCHANTABILITY or FITNESS FOR
+  A PARTICULAR PURPOSE.  A copy of this license is available at
+  http://www.opensource.org/licenses. Any Red Hat trademarks that are
+  incorporated in the source code or documentation are not subject to
+  the BSD License and may only be used or replicated with the express
+  permission of Red Hat, Inc.
+
+  68K package: memcpy and memset (newlib/libc/machine/m68k), under this
+  license:
+
+  Copyright (c) 2007 mocom software GmbH & Co KG)
+
+  The authors hereby grant permission to use, copy, modify, distribute,
+  and license this software and its documentation for any purpose, provided
+  that existing copyright notices are retained in all copies and that this
+  notice is included verbatim in any distributions. No written agreement,
+  license, or royalty fee is required for any of the authorized uses.
+  Modifications to this software may be copyrighted by their authors
+  and need not follow the licensing terms described here, provided that
+  the new terms are clearly indicated on the first page of each file where
+  they apply.
+
+  68K package: strlen (newlib/libc/machine/m68k), by W. Eric Norum,
+  Saskatchewan Accelerator Laboratory, University of Saskatchewan.
+
+
+Retro68 runtime
+---------------
+
+Both parts of AFP Browser contain parts of Retro68's runtime library,
+libretro. It is under the GNU General Public License version 3 with the
+GCC Runtime Library Exception, which places no conditions on programs
+compiled with it.
